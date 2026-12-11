@@ -17,19 +17,18 @@
 #include <dt-bindings/zmk/outputs.h>
 
 #define Base        0
-#define Media       1
-#define Nav         2
-#define Mouse       3
-#define Sym         4
-#define Num         5
-#define Fun         6
-#define Button      7
-#define Game        8
-#define Gameplus    9
+#define Nav         1
+#define Sym         2
+#define Fun         3
+#define Button      4
+#define Gaming      5
+#define Deadlock    6
+#define Layer7      7
+#define Layer8      8
 
 &mt {
     quick-tap-ms = <100>;
-    global-quick-tap;
+    require-prior-idle-ms = <100>;
     flavor = "tap-preferred";
     tapping-term-ms = <170>;
 };
@@ -44,12 +43,11 @@
     behaviors {
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
-            label = "HOMEROW_MODS";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
             quick-tap-ms = <125>;
-            global-quick-tap;
+            require-prior-idle-ms = <125>;
             bindings = <&kp>, <&kp>;
         };
     };
@@ -60,17 +58,17 @@
         compatible = "zmk,keymap";
 
         Base {
-            label = "Base";
+            display-name = "Base";
             bindings = <
          &kp Q  &kp W  &kp E     &kp R     &kp T        &kp Y     &kp U     &kp I    &kp O   &kp P
          &kp A  &kp S  &kp D     &kp F     &kp G        &kp H     &kp J     &kp K    &kp L   &kp SEMICOLON
 &kp TAB  &kp Z  &kp X  &kp C     &kp V     &kp B        &kp N     &kp M     &kp LT   &kp GT  &kp COMMA      &kp SQT
-                       &kp LALT  &kp LGUI  &kp SPACE    &kp RGUI  &kp RALT  &kp F13
+                       &kp LALT  &kp LGUI  &kp SPACE    &kp RGUI  &kp RALT  &lt Fun F13
             >;
         };
 
         Nav {
-            label = "Nav";
+            display-name = "Nav";
             bindings = <
               &kp TAB         &trans     &kp GRAVE     &kp BACKSLASH  &kp LBRC    &kp RBRC  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &none
               &kp LEFT_SHIFT  &kp LEFT   &kp UP_ARROW  &kp RIGHT      &kp LBKT    &kp RBKT  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp APOSTROPHE
@@ -80,7 +78,7 @@
         };
 
         Sym {
-            label = "Sym";
+            display-name = "Sym";
             bindings = <
         &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PERCENT    &kp CARET  &kp AMPERSAND  &kp KP_ASTERISK  &kp SQT  &kp DQT
         &kp F1    &kp F2  &kp F3    &kp F4      &kp F5         &trans     &kp UNDER      &kp EQUAL        &trans   &kp NON_US_BACKSLASH
@@ -90,7 +88,7 @@
         };
 
         Fun {
-            label = "Fun";
+            display-name = "Fun";
             bindings = <
         &trans          &trans        &trans        &trans        &to 7           &to 8   &trans  &trans  &trans  &kp F1
         &bt BT_CLR_ALL  &out OUT_TOG  &sys_reset    &trans        &to 5           &trans  &trans  &trans  &trans  &kp F10
@@ -100,7 +98,7 @@
         };
 
         Button {
-            label = "Button";
+            display-name = "Button";
             bindings = <
              &bt BT_CLR         &trans    &trans     &trans      &bt BT_SEL 0    &trans      &trans            &trans      &bootloader  &trans
              &kp LGUI           &kp LALT  &kp LCTRL  &kp LSHIFT  &bt BT_SEL 1    &trans      &kp RSHIFT        &kp RCTRL   &kp RALT     &kp RGUI
@@ -117,11 +115,11 @@
                                            &kp LCTRL     &kp LEFT_ALT  &trans          &trans  &trans  &trans
             >;
 
-            label = "Gaming";
+            display-name = "Gaming";
         };
 
         deadlock {
-            label = "deadlock";
+            display-name = "deadlock";
             bindings = <
                 &kp C       &kp NUMBER_1  &mt E NUMBER_2  &kp NUMBER_3  &mt N5 NUMBER_4    &trans  &trans  &trans  &trans  &trans
                 &kp LSHIFT  &kp A         &kp W           &kp D         &kp G              &trans  &trans  &trans  &trans  &trans
@@ -140,7 +138,7 @@
         };
 
         layer_8 {
-            label = "deadlock";
+            display-name = "deadlock";
             bindings = <
                 &kp C       &kp NUMBER_1  &mt E NUMBER_2  &kp NUMBER_3  &mt N5 NUMBER_4    &trans  &trans  &trans  &trans  &trans
                 &kp LSHIFT  &kp A         &kp W           &kp D         &kp G              &trans  &trans  &trans  &trans  &trans
